@@ -1,0 +1,51 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: gp-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: gestion_projets
+    volumes:
+      - mysql-data:/var/lib/mysql          # volume persistant
+    networks:
+      - gp-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: gestion-projets-backend:latest
+    container_name: gp-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/gestion_projets?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    ports:
+      - "8089:8080"
+    depends_on:                            # demarre apres la base de donnees
+      mysql:
+        condition: service_healthy
+    networks:
+      - gp-network
+
+  frontend:
+    build: ./frontend
+    image: gestion-projets-frontend:latest
+    container_name: gp-frontend
+    ports:
+      - "4200:80"
+    depends_on:                            # demarre apres le backend
+      - backend
+    networks:
+      - gp-network
+
+volumes:
+  mysql-data:
+
+networks:
+  gp-network:                              # reseau Docker dedie
+    driver: bridge
