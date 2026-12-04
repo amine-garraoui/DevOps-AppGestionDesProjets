@@ -19,7 +19,7 @@ pipeline {
         stage('SonarQube') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    dir('backend') { sh 'mvn -B sonar:sonar' }
+                    dir('backend') { sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar' }
                 }
             }
         }
