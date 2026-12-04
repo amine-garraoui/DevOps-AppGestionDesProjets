@@ -1,4 +1,4 @@
-// Atelier 6 : pipeline Jenkins + SonarQube (job "Pipeline-SonarQube")
+// Atelier 6 : pipeline Jenkins + SonarQube (job "Pipeline-SonarQube", section Pipeline Script)
 pipeline {
     agent any
     tools {
@@ -7,7 +7,9 @@ pipeline {
     }
     stages {
         stage('GIT') {
-            steps { checkout scm }
+            steps {
+                git branch: 'main', url: 'https://github.com/amine-garraoui/DevOps-AppGestionDesProjets.git'
+            }
         }
         stage('Build') {
             steps { dir('backend') { sh 'mvn -B clean compile' } }
@@ -19,7 +21,7 @@ pipeline {
         stage('SonarQube') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    dir('backend') { sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar' }
+                    dir('backend') { sh 'mvn -B sonar:sonar' }
                 }
             }
         }
