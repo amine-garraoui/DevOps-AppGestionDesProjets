@@ -77,6 +77,12 @@
 
     <build>
         <plugins>
+            <!-- Plugin SonarQube : permet la commande courte "mvn sonar:sonar" -->
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>5.9.0.7382</version>
+            </plugin>
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
