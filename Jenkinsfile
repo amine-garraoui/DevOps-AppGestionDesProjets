@@ -6,7 +6,7 @@ pipeline {
         maven 'M2_HOME'
     }
     environment {
-        DOCKERHUB_USER = 'votre-user-dockerhub'   // a remplacer pour le push
+        DOCKERHUB_USER = 'garraoui00'             // compte Docker Hub (credential Jenkins 'dockerhub')
         COMPOSE_PROJECT_NAME = 'gestion-projets'   // meme pile a chaque build
     }
     stages {
